@@ -1,6 +1,7 @@
 package sabor.tradicion.restaurantesabortradicion.Configs;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -18,6 +19,10 @@ import java.util.List;
 
 @Configuration
 public class AppConfig {
+
+
+    @Value("${app.cors.allowed-origins}")
+    private String allowedOrigins;
 
     @Autowired
     UsuarioRepository usuarioRepository;
@@ -39,7 +44,8 @@ public class AppConfig {
         CorsConfiguration configuration = new CorsConfiguration();
 
 
-        configuration.setAllowedOrigins(List.of("http://192.168.18.189:4200","http://localhost:4200"));
+
+        configuration.setAllowedOrigins(List.of(allowedOrigins.split(",")));
 
 
         configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
